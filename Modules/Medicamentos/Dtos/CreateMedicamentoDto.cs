@@ -22,4 +22,7 @@ public class CreateMedicamentoDto
 
     [Required(ErrorMessage = "La fecha de vencimiento es obligatoria.")]
     public DateTime? FechaVencimiento { get; set; }
+
+    [Required(ErrorMessage = "La categoría es obligatoria.")]
+    public Guid? CategoriaId { get; set; }
 }

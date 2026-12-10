@@ -17,10 +17,35 @@ namespace FarmaciaV1Api.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
+            modelBuilder.Entity("FarmaciaV1Api.Modules.Categorias.Entities.Categoria", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Categorias");
+                });
+
             modelBuilder.Entity("FarmaciaV1Api.Modules.Medicamentos.Entities.Medicamento", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CategoriaId")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("FechaVencimiento")
@@ -42,7 +67,25 @@ namespace FarmaciaV1Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoriaId");
+
                     b.ToTable("Medicamentos");
+                });
+
+            modelBuilder.Entity("FarmaciaV1Api.Modules.Medicamentos.Entities.Medicamento", b =>
+                {
+                    b.HasOne("FarmaciaV1Api.Modules.Categorias.Entities.Categoria", "Categoria")
+                        .WithMany("Medicamentos")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("FarmaciaV1Api.Modules.Categorias.Entities.Categoria", b =>
+                {
+                    b.Navigation("Medicamentos");
                 });
 #pragma warning restore 612, 618
         }

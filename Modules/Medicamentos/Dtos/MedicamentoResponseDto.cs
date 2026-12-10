@@ -8,4 +8,6 @@ public class MedicamentoResponseDto
     public decimal Precio { get; set; }
     public int Stock { get; set; }
     public DateTime FechaVencimiento { get; set; }
+    public Guid CategoriaId { get; set; }
+    public string? CategoriaNombre { get; set; }
 }

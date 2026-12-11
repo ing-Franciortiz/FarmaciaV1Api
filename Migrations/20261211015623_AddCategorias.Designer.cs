@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FarmaciaV1Api.Migrations
 {
     [DbContext(typeof(FarmaciaDbContext))]
-    [Migration("20261211014357_AddCategorias")]
+    [Migration("20261211015623_AddCategorias")]
     partial class AddCategorias
     {
         /// <inheritdoc />

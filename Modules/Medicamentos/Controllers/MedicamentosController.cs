@@ -15,52 +15,56 @@ public class MedicamentosController : ControllerBase
         _service = service;
     }
 
-    // GET /medicamentos -> 200
     [HttpGet]
-    public async Task<ActionResult<List<MedicamentoResponseDto>>> GetAll()
+    public async Task<IActionResult> GetAll()
     {
-        var medicamentos = await _service.GetAllAsync();
-        return Ok(medicamentos);
+        return Ok(await _service.GetAllAsync());
     }
 
-    // GET /medicamentos/{id} -> 200 | 404
     [HttpGet("{id:guid}")]
-    public async Task<ActionResult<MedicamentoResponseDto>> GetById(Guid id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         var medicamento = await _service.GetByIdAsync(id);
+
         if (medicamento is null)
-            return NotFound(new { message = $"No existe un medicamento con el id {id}." });
+            return NotFound(new { mensaje = $"No existe un medicamento con id {id}." });
 
         return Ok(medicamento);
     }
 
-    // POST /medicamentos -> 201 | 400
     [HttpPost]
-    public async Task<ActionResult<MedicamentoResponseDto>> Create(CreateMedicamentoDto dto)
+    public async Task<IActionResult> Create(CreateMedicamentoDto dto)
     {
-        var creado = await _service.CreateAsync(dto);
-        return CreatedAtAction(nameof(GetById), new { id = creado.Id }, creado);
+        var result = await _service.CreateAsync(dto);
+
+        if (result.Error is not null)
+            return BadRequest(new { mensaje = result.Error });
+
+        return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result.Data);
     }
 
-    // PATCH /medicamentos/{id} -> 200 | 400 | 404
     [HttpPatch("{id:guid}")]
-    public async Task<ActionResult<MedicamentoResponseDto>> Update(Guid id, UpdateMedicamentoDto dto)
+    public async Task<IActionResult> Update(Guid id, UpdateMedicamentoDto dto)
     {
-        var actualizado = await _service.UpdateAsync(id, dto);
-        if (actualizado is null)
-            return NotFound(new { message = $"No existe un medicamento con el id {id}." });
+        var result = await _service.UpdateAsync(id, dto);
 
-        return Ok(actualizado);
+        if (result.IsNotFound)
+            return NotFound(new { mensaje = result.Error });
+
+        if (result.Error is not null)
+            return BadRequest(new { mensaje = result.Error });
+
+        return Ok(result.Data);
     }
 
-    // DELETE /medicamentos/{id} -> 200 | 404
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {
-        var eliminado = await _service.DeleteAsync(id);
-        if (!eliminado)
-            return NotFound(new { message = $"No existe un medicamento con el id {id}." });
+        var result = await _service.DeleteAsync(id);
 
-        return Ok(new { message = "Medicamento eliminado correctamente." });
+        if (result.IsNotFound)
+            return NotFound(new { mensaje = result.Error });
+
+        return Ok(new { mensaje = $"Medicamento {id} eliminado correctamente." });
     }
 }

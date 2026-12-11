@@ -17,4 +17,6 @@ public class UpdateMedicamentoDto
     public int? Stock { get; set; }
 
     public DateTime? FechaVencimiento { get; set; }
+
+    public Guid? CategoriaId { get; set; }
 }

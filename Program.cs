@@ -1,4 +1,5 @@
 using FarmaciaV1Api.Data;
+using FarmaciaV1Api.Modules.Categorias;
 using FarmaciaV1Api.Modules.Medicamentos;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<FarmaciaDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddCategoriasModule();
 builder.Services.AddMedicamentosModule();
 
 var app = builder.Build();
